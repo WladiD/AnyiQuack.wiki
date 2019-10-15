@@ -162,12 +162,14 @@ class function TAQ.Take(const Objects: TObjectArray): TAQ;
 class function TAQ.Take(Objects: TObjectList): TAQ;
 class function TAQ.Take<T: class>(Objects: TObjectList<T>): TAQ;
 ```
-
 **Creates a new or recycle an existing managed TAQ instance**
 
 There are several overloaded versions of the method. Each of them creates or retake an matching TAQ instance from the garbage collector. The returned TAQ instance contains the passed object(s) and you can work with them.
 
 ## TAQ.HasActiveActors
 ```delphi
-class function TAQ.HasActiveActors(CheckActors: TActorRoles; AObject: TObject; ID: Integer): Boolean;
+class function TAQ.HasActiveActors(CheckActors: TActorRoles; AObject: TObject; ID: Integer = 0): Boolean;
 ```
+**Determines, whether there are active actors for a specific object**
+
+Determines, whether there are active actors (running animation, delay...) for `AObject` in general or optional (if passed) for the actor with the specified `ID`.
