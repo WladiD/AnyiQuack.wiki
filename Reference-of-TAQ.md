@@ -8,7 +8,7 @@
 
     <a href="#taqhasactiveactors">class function HasActiveActors(...): Boolean;</a>
 
-    class function GetUniqueID: Integer;
+    <a href="#taqgetuniqueid">class function GetUniqueID: Integer;</a>
 
     class function Ease(EaseType: TEaseType;
       EaseModifier: TEaseModifier = emIn): TEaseFunction; overload;
@@ -180,4 +180,26 @@ if not TAQ.HasActiveActors([arAnimation], MyButton, BoundsAnimationID) then
   Take(MyButton)
     .Plugin<TAQPControlAnimations>
     .BoundsAnimation(..., BoundsAnimationID);
+```
+
+## TAQ.GetUniqueID
+```delphi
+class function TAQ.GetUniqueID: Integer;
+```
+**Returns a unique ID**
+
+The returned ID can be used to identify an animation, delay, timer, interval etc. It is recommended to save such IDs in class variables and fill them in an class constructor, see following example.
+
+### Example
+```delphi
+TMyClass = class
+private 
+  class var MyAnimationID: Integer;
+  class constructor Create;
+end;
+
+class constructor TMyClass.Create;
+begin
+  MyAnimationID := TAQ.GetUniqueID;
+end;
 ```
