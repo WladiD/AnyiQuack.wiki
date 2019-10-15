@@ -205,7 +205,7 @@ There are three overloaded versions of this method and each of them is a little 
 class function TAQ.Ease(EaseType: TEaseType;
   EaseModifier: TEaseModifier = emIn): TEaseFunction;
 ```
-This method returns a TEaseFunction for the passed [`TEaseType`](Reference-of-simple-AnyiQuack-types#teasetype) and the optional `TEaseModifier`
+This method returns a TEaseFunction for the passed [`TEaseType`](Reference-of-simple-AnyiQuack-types#teasetype), which can be optional modified with [`TEaseModifier`](Reference-of-simple-AnyiQuack-types#teasemodifier)
 
 ```delphi
 class function TAQ.Ease(const EaseTypes: array of TEaseType;
