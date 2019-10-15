@@ -151,7 +151,7 @@ it.
 ```delphi
 class function TAQ.Unmanaged: TAQ;
 ```
-**Returns a unmanaged instance**
+**Returns a unmanaged TAQ instance**
 
 It's just the opposite of [`TAQ.Managed`](#Managed) and it is the same as [`TAQ.Create`](#Create)
 
