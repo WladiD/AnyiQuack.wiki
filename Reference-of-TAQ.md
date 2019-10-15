@@ -13,13 +13,7 @@
     <a href="#taqease">class function Ease(...): TEaseFunction;</a>
     <a href="#taqeasereal">class function EaseReal(...): Real;</a>
     <a href="#taqeaseinteger">class function EaseInteger(...): Integer;</a>
-
-    class function EaseColor(
-      StartColor, EndColor: {$IFDEF FMX}TAlphaColor{$ELSE}TColor{$ENDIF}; Progress: Real; EaseType: TEaseType;
-      EaseModifier: TEaseModifier = emIn): {$IFDEF FMX}TAlphaColor{$ELSE}TColor{$ENDIF}; overload;
-    class function EaseColor(
-      StartColor, EndColor: {$IFDEF FMX}TAlphaColor{$ELSE}TColor{$ENDIF}; Progress: Real;
-      EaseFunction: TEaseFunction): {$IFDEF FMX}TAlphaColor{$ELSE}TColor{$ENDIF}; overload;
+    <a href="#taqeasecolor">class function EaseColor(...): TColor;
 
     class function EasePoint(StartPoint, EndPoint: TPoint; Progress: Real; EaseType: TEaseType;
       EaseModifier: TEaseModifier = emIn): TPoint; overload;
@@ -224,11 +218,22 @@ class function TAQ.EaseReal(StartValue, EndValue, Progress: Real;
 
 ## TAQ.EaseInteger
 ```delphi
-class function TAQ.EaseInteger(StartValue, EndValue: Integer; Progress: Real; EaseType: TEaseType;
-  EaseModifier: TEaseModifier = emIn): Integer; overload;
+class function TAQ.EaseInteger(StartValue, EndValue: Integer; Progress: Real; 
+  EaseType: TEaseType; EaseModifier: TEaseModifier = emIn): Integer; overload;
 class function TAQ.EaseInteger(StartValue, EndValue: Integer; Progress: Real;
   EaseFunction: TEaseFunction): Integer; overload;
 ```
 **Interpolates between the start and end value for the Integer type**
 
 `EaseInteger` interpolates (easing) between the passed `StartValue` and `EndValue`. `Progress` is a value between 0 and 1. The concrete easing is defined whether by the passed [`TEaseType`](Reference-of-simple-AnyiQuack-types#teasetype) or a [`TEaseFunction`](Reference-of-simple-AnyiQuack-types#teasefunction).
+
+## TAQ.EaseColor
+```delphi
+class function TAQ.EaseColor(StartColor, EndColor: TColor; Progress: Real; 
+  EaseType: TEaseType; EaseModifier: TEaseModifier = emIn): TColor; overload;
+class function TAQ.EaseColor(StartColor, EndColor: TColor; Progress: Real;
+  EaseFunction: TEaseFunction): TColor; overload;
+```
+**Interpolates between the start and end color**
+
+`EaseColor` interpolates (easing) between the passed `StartColor` and `EndColor`. `Progress` is a value between 0 and 1. The concrete easing is defined whether by the passed [`TEaseType`](Reference-of-simple-AnyiQuack-types#teasetype) or a [`TEaseFunction`](Reference-of-simple-AnyiQuack-types#teasefunction).
