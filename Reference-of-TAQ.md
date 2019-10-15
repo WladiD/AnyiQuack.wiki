@@ -11,11 +11,7 @@
     <a href="#taqgetuniqueid">class function GetUniqueID: Integer;</a>
 
     <a href="#taqease">class function Ease(...): TEaseFunction;</a>
-
-    class function EaseReal(StartValue, EndValue, Progress: Real; EaseType: TEaseType;
-      EaseModifier: TEaseModifier = emIn): Real; overload;
-    class function EaseReal(StartValue, EndValue, Progress: Real;
-      EaseFunction: TEaseFunction): Real; overload;
+    <a href="#taqeasereal">class function EaseReal(...): Real;</a>
 
     class function EaseInteger(StartValue, EndValue: Integer; Progress: Real; EaseType: TEaseType;
       EaseModifier: TEaseModifier = emIn): Integer; overload;
@@ -218,3 +214,14 @@ class function TAQ.Ease(EaseFunction: TEaseFunction = nil;
   EaseModifier: TEaseModifier = emIn): TEaseFunction;
 ```
 This overloaded version takes any `TEaseFunction` and modify it with [`TEaseModifier`](Reference-of-simple-AnyiQuack-types#teasemodifier). This is useful for custom `TEaseFunction`s.
+
+## TAQ.EaseReal
+```delphi
+class function TAQ.EaseReal(StartValue, EndValue, Progress: Real; EaseType: TEaseType;
+  EaseModifier: TEaseModifier = emIn): Real; 
+class function TAQ.EaseReal(StartValue, EndValue, Progress: Real;
+  EaseFunction: TEaseFunction): Real; overload;
+```
+**Interpolates between the start and end value for the Real type**
+
+`EaseReal` interpolates (easing) between the passed `StartValue` and `EndValue`. `Progress` is a value between 0 and 1. The concrete easing is defined whether by the passed [`TEaseType`](Reference-of-simple-AnyiQuack-types#teasetype) or a [`TEaseFunction`](Reference-of-simple-AnyiQuack-types#teasefunction).
