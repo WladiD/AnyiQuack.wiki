@@ -1,9 +1,7 @@
-```delphi
+<pre>
   TAQ = class sealed (TAQBase)
-  // Private section for local types and constants
-  // Public class related stuff
   public
-    class function <a href="https://github.com/WladiD/AnyiQuack/wiki/Reference-of-TAQ#Managed">Managed</a>: TAQ;
+    <a href="#Managed">class function Managed: TAQ;</a>
     class function Unmanaged: TAQ;
 
     class function Take(AObject: TObject): TAQ; overload;
@@ -138,4 +136,10 @@
 
     property CurrentInterval: TInterval read FCurrentInterval;
   end;
+</pre>
+
+<div id="Managed">
+```delphi
+class function TAQ.Managed: TAQ;
 ```
+</div>
