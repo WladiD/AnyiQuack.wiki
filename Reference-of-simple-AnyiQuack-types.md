@@ -56,7 +56,7 @@ It is a enumeration for the integrated easing functions, which can be easily use
 ![Visualization of TEaseType.etSwing200](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etSwing200.png)
 
 # TEaseModifier
-With `TEaseModifier` you can modify any `TEaseFunction` with the [`TAQ.Ease`](Reference-of-TAQ#taqease) method and create unlimited variations of ease functions. Following are visualization images for each entity of this type with [`TEaseType.etElastic`](#teasetypeetelastic).
+With `TEaseModifier` you can modify any [`TEaseFunction`](#teasefunction) with the [`TAQ.Ease`](Reference-of-TAQ#taqease) method and create unlimited variations of ease functions. Following are visualization images for each entity of this type with [`TEaseType.etElastic`](#teasetypeetelastic).
 
 ## TEaseModifier.emIn
 ![Visualization of TEaseModifier.emIn](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseModifier.emIn_etElastic.png)
