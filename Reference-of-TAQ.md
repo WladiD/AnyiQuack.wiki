@@ -3,7 +3,7 @@
   // Private section for local types and constants
   // Public class related stuff
   public
-    class function [Managed](https://github.com/WladiD/AnyiQuack/wiki/Reference-of-TAQ#Managed): TAQ;
+    class function <a href="https://github.com/WladiD/AnyiQuack/wiki/Reference-of-TAQ#Managed">Managed</a>: TAQ;
     class function Unmanaged: TAQ;
 
     class function Take(AObject: TObject): TAQ; overload;
