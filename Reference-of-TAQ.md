@@ -4,10 +4,7 @@
     <a href="#taqmanaged">class function Managed: TAQ;</a>
     <a href="#taqunmanaged">class function Unmanaged: TAQ;</a>
 
-    class function Take(AObject: TObject): TAQ; overload;
-    class function Take(const Objects: TObjectArray): TAQ; overload;
-    class function Take(Objects: TObjectList): TAQ; overload;
-    class function Take<T: class>(Objects: TObjectList<T>): TAQ; overload;
+    <a href="#taqtake">class function Take(...): TAQ;</a>
 
     class function HasActiveActors(CheckActors: TActorRoles; AObject: TObject; ID: Integer = 0): Boolean;
 
@@ -157,3 +154,16 @@ class function TAQ.Unmanaged: TAQ;
 **Returns a unmanaged instance**
 
 It's just the opposite of [`TAQ.Managed`](#Managed) and it is the same as [`TAQ.Create`](#Create)
+
+## TAQ.Take
+
+```delphi
+class function TAQ.Take(AObject: TObject): TAQ;
+class function TAQ.Take(const Objects: TObjectArray): TAQ;
+class function TAQ.Take(Objects: TObjectList): TAQ;
+class function TAQ.Take<T: class>(Objects: TObjectList<T>): TAQ;
+```
+
+**Creates a new or recycle an existing managed TAQ instance**
+
+There are several overloaded versions of the method. Each of them creates or retake an matching TAQ instance from the garbage collector. The returned TAQ instance contains the passed object(s) and you can work with them.
