@@ -1,21 +1,56 @@
 # TEaseType
 It is a enumeration for the integrated easing functions, which can be easily used and modified. 
 
-* etLinear
-* etQuad
-* etCubic
-* etQuart
-* etQuint
-* etSext
-* etSinus
-* etElastic
-* etBack
-* etLowWave
-* etMiddleWave
-* etHighWave
-* etBounce
-* etCircle
-* etSwing10
-* etSwing50
-* etSwing100
-* etSwing200
+## TEaseType.etLinear 
+![Visualization of TEaseType.etLinear](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etLinear.png)
+
+## TEaseType.etQuad
+![Visualization of TEaseType.etQuad](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etQuad.png)
+
+## TEaseType.etCubic
+![Visualization of TEaseType.etCubic](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etCubic.png)
+
+## TEaseType.etQuart
+![Visualization of TEaseType.etQuart](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etQuart.png)
+
+## TEaseType.etQuint
+![Visualization of TEaseType.etQuint](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etQuint.png)
+
+## TEaseType.etSext
+![Visualization of TEaseType.etSext](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etSext.png)
+
+## TEaseType.etSinus
+![Visualization of TEaseType.etSinus](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etSinus.png)
+
+## TEaseType.etElastic
+![Visualization of TEaseType.etElastic](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etElastic.png)
+
+## TEaseType.etBack
+![Visualization of TEaseType.etBack](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etBack.png)
+
+## TEaseType.etLowWave
+![Visualization of TEaseType.etLowWave](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etLowWave.png)
+
+## TEaseType.etMiddleWave
+![Visualization of TEaseType.etMiddleWave](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etMiddleWave.png)
+
+## TEaseType.etHighWave
+![Visualization of TEaseType.etHighWave](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etHighWave.png)
+
+## TEaseType.etBounce
+![Visualization of TEaseType.etBounce](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etBounce.png)
+
+## TEaseType.etCircle
+![Visualization of TEaseType.etCircle](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etCircle.png)
+
+## TEaseType.etSwing10
+![Visualization of TEaseType.etSwing10](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etSwing10.png)
+
+## TEaseType.etSwing50
+![Visualization of TEaseType.etSwing50](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etSwing50.png)
+
+## TEaseType.etSwing100
+![Visualization of TEaseType.etSwing100](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etSwing100.png)
+
+## TEaseType.etSwing200
+![Visualization of TEaseType.etSwing200](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseType.etSwing200.png)
