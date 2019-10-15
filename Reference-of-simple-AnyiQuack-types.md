@@ -99,3 +99,9 @@ With `TEaseModifier` you can modify any `TEaseFunction` with the [`TAQ.Ease`](Re
 
 ## TEaseModifier.emOutInCombined
 ![Visualization of TEaseModifier.emOutInCombined](https://raw.githubusercontent.com/wiki/WladiD/AnyiQuack/images/TEaseModifier.emOutInCombined_etElastic.png)
+
+# TEaseFunction
+```delphi
+TEaseFunction = reference to function(Progress: Real): Real;
+```
+A function of this type should return a value for the passed Progress. The range of Progress is always between 0 and 1. The result for `Progress = 0` should always be 0 and for `Progress = 1` it should be 1, for any other Progress values the result can also be outside of the constrains.
