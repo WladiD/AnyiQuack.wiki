@@ -16,11 +16,7 @@
     <a href="#taqeasecolor">class function EaseColor(...): TColor;</a>
     <a href="#taqeasepoint">class function EasePoint(...): TPoint; </a>
     <a href="#taqeaserect">class function EaseRect(...): TRect;</a>
-
-    class function EaseString(const StartString, EndString: String; Progress: Real; EaseType: TEaseType;
-      EaseModifier: TEaseModifier = emIn): String; overload;
-    class function EaseString(const StartString, EndString: String; Progress: Real;
-      EaseFunction: TEaseFunction): String; overload;
+    <a href="#taqeasestring">class function EaseString(...): String;</a>
 
   // Public instance related stuff
   public
@@ -251,3 +247,14 @@ class function TAQ.EaseRect(StartRect, EndRect: TRect; Progress: Real;
 **Interpolates between the start and end rect**
 
 `EaseRect` interpolates (easing) between the passed `StartRect` and `EndRect`. `Progress` is a value between 0 and 1. The concrete easing is defined whether by the passed [`TEaseType`](Reference-of-simple-AnyiQuack-types#teasetype) or a [`TEaseFunction`](Reference-of-simple-AnyiQuack-types#teasefunction).
+
+## TAQ.EaseString
+```delphi
+class function TAQ.EaseString(const StartString, EndString: String; Progress: Real; 
+  EaseType: TEaseType; EaseModifier: TEaseModifier = emIn): String; overload;
+class function TAQ.EaseString(const StartString, EndString: String; Progress: Real;
+  EaseFunction: TEaseFunction): String; overload;
+```
+**Interpolates between the start and end string**
+
+`EaseString` interpolates (easing) between the passed `StartString` and `EndString`. `Progress` is a value between 0 and 1. The concrete easing is defined whether by the passed [`TEaseType`](Reference-of-simple-AnyiQuack-types#teasetype) or a [`TEaseFunction`](Reference-of-simple-AnyiQuack-types#teasefunction).
