@@ -2,7 +2,7 @@
   TAQ = class sealed (TAQBase)
   public
     <a href="#Managed">class function Managed: TAQ;</a>
-    class function Unmanaged: TAQ;
+    <a href="#Unmanaged">class function Unmanaged: TAQ;</a>
 
     class function Take(AObject: TObject): TAQ; overload;
     class function Take(const Objects: TObjectArray): TAQ; overload;
@@ -138,8 +138,21 @@
   end;
 </pre>
 
-<div id="Managed">
+<a id="Managed"></a>
 ```delphi
 class function TAQ.Managed: TAQ;
 ```
-</div>
+**Returns a managed TAQ instance**
+
+Managed means, that you don't need to worry about memory leaks ;-)
+There is a simple (but maybe powerful) garbage collector implementation. By requesting for a
+managed instance it looks primary in the garabage for an died TAQ instance and in case returning
+it.
+
+<a id="Unmanaged"></a>
+```delphi
+class function TAQ.Unmanaged: TAQ;
+```
+**Returns a unmanaged instance**
+
+It's just the opposite of [`TAQ.Managed`](#Managed) and it is the same as [`TAQ.Create`](#Create)
