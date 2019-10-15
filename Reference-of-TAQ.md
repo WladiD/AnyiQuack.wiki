@@ -211,8 +211,10 @@ This method returns a `TEaseFunction` for the passed [`TEaseType`](Reference-of-
 class function TAQ.Ease(const EaseTypes: array of TEaseType;
   EaseModifier: TEaseModifier = emIn): TEaseFunction;
 ```
+This version creates a `TEaseFunction` which wraps more than one [`TEaseType`](Reference-of-simple-AnyiQuack-types#teasetype). The returned function returns normalized and compiled values. Additionally you can optional pass a [`TEaseModifier`](Reference-of-simple-AnyiQuack-types#teasemodifier).
 
 ```delphi
 class function TAQ.Ease(EaseFunction: TEaseFunction = nil;
   EaseModifier: TEaseModifier = emIn): TEaseFunction;
 ```
+This overloaded version takes any `TEaseFunction` and modify it with [`TEaseModifier`](Reference-of-simple-AnyiQuack-types#teasemodifier). This is useful for custom `TEaseFunction`s.
