@@ -13,7 +13,7 @@
     <a href="#taqease">class function Ease(...): TEaseFunction;</a>
     <a href="#taqeasereal">class function EaseReal(...): Real;</a>
     <a href="#taqeaseinteger">class function EaseInteger(...): Integer;</a>
-    <a href="#taqeasecolor">class function EaseColor(...): TColor;
+    <a href="#taqeasecolor">class function EaseColor(...): TColor;</a>
 
     class function EasePoint(StartPoint, EndPoint: TPoint; Progress: Real; EaseType: TEaseType;
       EaseModifier: TEaseModifier = emIn): TPoint; overload;
