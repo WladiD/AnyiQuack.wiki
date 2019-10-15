@@ -137,7 +137,8 @@ There are several overloaded versions of the method. Each of them creates or ret
 
 ## TAQ.HasActiveActors
 ```delphi
-class function TAQ.HasActiveActors(CheckActors: TActorRoles; AObject: TObject; ID: Integer = 0): Boolean;
+class function TAQ.HasActiveActors(CheckActors: TActorRoles; AObject: TObject; 
+  ID: Integer = 0): Boolean;
 ```
 **Determines, whether there are active actors for a specific object**
 
