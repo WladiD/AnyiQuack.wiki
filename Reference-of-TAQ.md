@@ -10,12 +10,7 @@
 
     <a href="#taqgetuniqueid">class function GetUniqueID: Integer;</a>
 
-    class function Ease(EaseType: TEaseType;
-      EaseModifier: TEaseModifier = emIn): TEaseFunction; overload;
-    class function Ease(const EaseTypes: array of TEaseType;
-      EaseModifier: TEaseModifier = emIn): TEaseFunction; overload;
-    class function Ease(EaseFunction: TEaseFunction = nil;
-      EaseModifier: TEaseModifier = emIn): TEaseFunction; overload;
+    <a href="#taqease">class function Ease(...): TEaseFunction;</a>
 
     class function EaseReal(StartValue, EndValue, Progress: Real; EaseType: TEaseType;
       EaseModifier: TEaseModifier = emIn): Real; overload;
@@ -202,4 +197,21 @@ class constructor TMyClass.Create;
 begin
   MyAnimationID := TAQ.GetUniqueID;
 end;
+```
+
+## TAQ.Ease
+There are three overloaded versions of this method and each of them is a little bit special, so we list it separetly.
+```delphi
+class function TAQ.Ease(EaseType: TEaseType;
+  EaseModifier: TEaseModifier = emIn): TEaseFunction; overload;
+```
+
+```delphi
+class function TAQ.Ease(const EaseTypes: array of TEaseType;
+  EaseModifier: TEaseModifier = emIn): TEaseFunction; overload;
+```
+
+```delphi
+class function TAQ.Ease(EaseFunction: TEaseFunction = nil;
+  EaseModifier: TEaseModifier = emIn): TEaseFunction; overload;
 ```
