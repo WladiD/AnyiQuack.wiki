@@ -173,3 +173,11 @@ class function TAQ.HasActiveActors(CheckActors: TActorRoles; AObject: TObject; I
 **Determines, whether there are active actors for a specific object**
 
 Determines, whether there are active actors (running animation, delay...) for `AObject` in general or optional (if passed) for the actor with the specified `ID`.
+
+### Example
+```delphi
+if not TAQ.HasActiveActors([arAnimation], MyButton, BoundsAnimationID) then
+  Take(MyButton)
+    .Plugin<TAQPControlAnimations>
+    .BoundsAnimation(..., BoundsAnimationID);
+```
