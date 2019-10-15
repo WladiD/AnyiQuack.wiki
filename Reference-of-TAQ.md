@@ -1,5 +1,5 @@
 <pre>
-  TAQ = class sealed (TAQBase)
+  TAQ = class sealed (<a href="Reference-of-TAQBase">TAQBase</a>)
   public
     <a href="#taqmanaged">class function Managed: TAQ;</a>
     <a href="#taqunmanaged">class function Unmanaged: TAQ;</a>
