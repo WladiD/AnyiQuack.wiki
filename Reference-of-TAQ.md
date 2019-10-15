@@ -200,18 +200,19 @@ end;
 ```
 
 ## TAQ.Ease
-There are three overloaded versions of this method and each of them is a little bit special, so we list it separetly.
+There are three overloaded versions of this method and each of them is a little bit special, so we list them separetly. The returned anonymous function of type TEaseFunction can be passed to the specific EaseX methods.
 ```delphi
 class function TAQ.Ease(EaseType: TEaseType;
-  EaseModifier: TEaseModifier = emIn): TEaseFunction; overload;
+  EaseModifier: TEaseModifier = emIn): TEaseFunction;
 ```
+[`TEaseType`](Reference-of-simple-AnyiQuack-types#teasetype)
 
 ```delphi
 class function TAQ.Ease(const EaseTypes: array of TEaseType;
-  EaseModifier: TEaseModifier = emIn): TEaseFunction; overload;
+  EaseModifier: TEaseModifier = emIn): TEaseFunction;
 ```
 
 ```delphi
 class function TAQ.Ease(EaseFunction: TEaseFunction = nil;
-  EaseModifier: TEaseModifier = emIn): TEaseFunction; overload;
+  EaseModifier: TEaseModifier = emIn): TEaseFunction;
 ```
