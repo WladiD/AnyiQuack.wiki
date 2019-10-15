@@ -1,8 +1,8 @@
 <pre>
   TAQ = class sealed (TAQBase)
   public
-    <a href="#Managed">class function Managed: TAQ;</a>
-    <a href="#Unmanaged">class function Unmanaged: TAQ;</a>
+    <a href="#taqmanaged">class function Managed: TAQ;</a>
+    <a href="#taqunmanaged">class function Unmanaged: TAQ;</a>
 
     class function Take(AObject: TObject): TAQ; overload;
     class function Take(const Objects: TObjectArray): TAQ; overload;
@@ -138,6 +138,7 @@
   end;
 </pre>
 
+## TAQ.Managed
 <a id="Managed"></a>
 ```delphi
 class function TAQ.Managed: TAQ;
@@ -149,7 +150,7 @@ There is a simple (but maybe powerful) garbage collector implementation. By requ
 managed instance it looks primary in the garabage for an died TAQ instance and in case returning
 it.
 
-<a id="Unmanaged"></a>
+## TAQ.Unmanaged
 ```delphi
 class function TAQ.Unmanaged: TAQ;
 ```
