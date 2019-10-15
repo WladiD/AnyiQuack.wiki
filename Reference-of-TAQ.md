@@ -14,11 +14,7 @@
     <a href="#taqeasereal">class function EaseReal(...): Real;</a>
     <a href="#taqeaseinteger">class function EaseInteger(...): Integer;</a>
     <a href="#taqeasecolor">class function EaseColor(...): TColor;</a>
-
-    class function EasePoint(StartPoint, EndPoint: TPoint; Progress: Real; EaseType: TEaseType;
-      EaseModifier: TEaseModifier = emIn): TPoint; overload;
-    class function EasePoint(StartPoint, EndPoint: TPoint; Progress: Real;
-      EaseFunction: TEaseFunction): TPoint; overload;
+    <a href="#taqeasepoint">class function EasePoint(...): TPoint; </a>
 
     class function EaseRect(StartRect, EndRect: TRect; Progress: Real; EaseType: TEaseType;
       EaseModifier: TEaseModifier = emIn): TRect; overload;
@@ -237,3 +233,14 @@ class function TAQ.EaseColor(StartColor, EndColor: TColor; Progress: Real;
 **Interpolates between the start and end color**
 
 `EaseColor` interpolates (easing) between the passed `StartColor` and `EndColor`. `Progress` is a value between 0 and 1. The concrete easing is defined whether by the passed [`TEaseType`](Reference-of-simple-AnyiQuack-types#teasetype) or a [`TEaseFunction`](Reference-of-simple-AnyiQuack-types#teasefunction).
+
+## TAQ.EasePoint
+```delphi
+class function TAQ.EasePoint(StartPoint, EndPoint: TPoint; Progress: Real; 
+  EaseType: TEaseType; EaseModifier: TEaseModifier = emIn): TPoint; overload;
+class function TAQ.EasePoint(StartPoint, EndPoint: TPoint; Progress: Real;
+  EaseFunction: TEaseFunction): TPoint; overload;
+```
+**Interpolates between the start and end point**
+
+`EasePoint` interpolates (easing) between the passed `StartPoint` and `EndPoint`. `Progress` is a value between 0 and 1. The concrete easing is defined whether by the passed [`TEaseType`](Reference-of-simple-AnyiQuack-types#teasetype) or a [`TEaseFunction`](Reference-of-simple-AnyiQuack-types#teasefunction).
