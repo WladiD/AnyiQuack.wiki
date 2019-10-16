@@ -189,7 +189,7 @@ class function TAQ.Ease(const EaseTypes: array of TEaseType;
 This version creates a `TEaseFunction` which wraps more than one [`TEaseType`](Reference-of-simple-AnyiQuack-types#teasetype). The returned function returns normalized and compiled values. Additionally you can optional pass a [`TEaseModifier`](Reference-of-simple-AnyiQuack-types#teasemodifier).
 
 ```delphi
-class function TAQ.Ease(EaseFunction: TEaseFunction = nil;
+class function TAQ.Ease(const EaseFunction: TEaseFunction = nil;
   EaseModifier: TEaseModifier = emIn): TEaseFunction;
 ```
 This overloaded version takes any `TEaseFunction` and modify it with [`TEaseModifier`](Reference-of-simple-AnyiQuack-types#teasemodifier). This is useful for custom `TEaseFunction`s.
@@ -199,7 +199,7 @@ This overloaded version takes any `TEaseFunction` and modify it with [`TEaseModi
 class function TAQ.EaseReal(StartValue, EndValue, Progress: Real; EaseType: TEaseType;
   EaseModifier: TEaseModifier = emIn): Real; 
 class function TAQ.EaseReal(StartValue, EndValue, Progress: Real;
-  EaseFunction: TEaseFunction): Real; overload;
+  const EaseFunction: TEaseFunction): Real; overload;
 ```
 **Interpolates between the start and end value for the Real type**
 
@@ -210,7 +210,7 @@ class function TAQ.EaseReal(StartValue, EndValue, Progress: Real;
 class function TAQ.EaseInteger(StartValue, EndValue: Integer; Progress: Real; 
   EaseType: TEaseType; EaseModifier: TEaseModifier = emIn): Integer; overload;
 class function TAQ.EaseInteger(StartValue, EndValue: Integer; Progress: Real;
-  EaseFunction: TEaseFunction): Integer; overload;
+  const EaseFunction: TEaseFunction): Integer; overload;
 ```
 **Interpolates between the start and end value for the Integer type**
 
@@ -221,7 +221,7 @@ class function TAQ.EaseInteger(StartValue, EndValue: Integer; Progress: Real;
 class function TAQ.EaseColor(StartColor, EndColor: TColor; Progress: Real; 
   EaseType: TEaseType; EaseModifier: TEaseModifier = emIn): TColor; overload;
 class function TAQ.EaseColor(StartColor, EndColor: TColor; Progress: Real;
-  EaseFunction: TEaseFunction): TColor; overload;
+  const EaseFunction: TEaseFunction): TColor; overload;
 ```
 **Interpolates between the start and end color**
 
@@ -232,7 +232,7 @@ class function TAQ.EaseColor(StartColor, EndColor: TColor; Progress: Real;
 class function TAQ.EasePoint(StartPoint, EndPoint: TPoint; Progress: Real; 
   EaseType: TEaseType; EaseModifier: TEaseModifier = emIn): TPoint; overload;
 class function TAQ.EasePoint(StartPoint, EndPoint: TPoint; Progress: Real;
-  EaseFunction: TEaseFunction): TPoint; overload;
+  const EaseFunction: TEaseFunction): TPoint; overload;
 ```
 **Interpolates between the start and end point**
 
@@ -243,7 +243,7 @@ class function TAQ.EasePoint(StartPoint, EndPoint: TPoint; Progress: Real;
 class function TAQ.EaseRect(StartRect, EndRect: TRect; Progress: Real; 
   EaseType: TEaseType; EaseModifier: TEaseModifier = emIn): TRect; overload;
 class function TAQ.EaseRect(StartRect, EndRect: TRect; Progress: Real;
-  EaseFunction: TEaseFunction): TRect; overload;
+  const EaseFunction: TEaseFunction): TRect; overload;
 ```
 **Interpolates between the start and end rect**
 
@@ -254,7 +254,7 @@ class function TAQ.EaseRect(StartRect, EndRect: TRect; Progress: Real;
 class function TAQ.EaseString(const StartString, EndString: String; Progress: Real; 
   EaseType: TEaseType; EaseModifier: TEaseModifier = emIn): String; overload;
 class function TAQ.EaseString(const StartString, EndString: String; Progress: Real;
-  EaseFunction: TEaseFunction): String; overload;
+  const EaseFunction: TEaseFunction): String; overload;
 ```
 **Interpolates between the start and end string**
 
