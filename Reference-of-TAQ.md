@@ -26,8 +26,7 @@
     <a href="#taqeach">function Each(...): TAQ;</a>
     <a href="#taqeachinterval">function EachInterval(...): TAQ;</a>
     <a href="#taqeachtimer">function EachTimer(...): TAQ;</a>
-    function EachAnimation(Duration: Integer; Each: TEachFunction; LastEach: TEachFunction = nil;
-      ID: Integer = 0): TAQ;
+    <a href="#taqeachanimation">function EachAnimation(...): TAQ;</a>
     function EachDelay(Delay: Integer; Each: TEachFunction; ID: Integer = 0): TAQ;
     function EachRepeat(Times: Integer; EachFunction: TEachFunction): TAQ;
 
@@ -311,3 +310,12 @@ begin
       end);
 end;
 ```
+
+## TAQ.EachAnimation
+```delphi
+function TAQ.EachAnimation(Duration: Integer; Each: TEachFunction; 
+  LastEach: TEachFunction = nil; ID: Integer = 0): TAQ;
+```
+**Performs an abstract animation on each in TAQ contained object**
+
+Internally there is no big difference between `TAQ.EachAnimation` and [`TAQ.EachTimer`](#TAQEachTimer), but explicit entity so we can differ in flow logic.
