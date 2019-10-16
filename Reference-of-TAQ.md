@@ -25,8 +25,7 @@
 
     <a href="#taqeach">function Each(...): TAQ;</a>
     <a href="#taqeachinterval">function EachInterval(...): TAQ;</a>
-    function EachTimer(Duration: Integer; Each: TEachFunction; LastEach: TEachFunction = nil;
-      ID: Integer = 0): TAQ;
+    <a href="#taqeachtimer">function EachTimer(...): TAQ;</a>
     function EachAnimation(Duration: Integer; Each: TEachFunction; LastEach: TEachFunction = nil;
       ID: Integer = 0): TAQ;
     function EachDelay(Delay: Integer; Each: TEachFunction; ID: Integer = 0): TAQ;
@@ -280,3 +279,35 @@ function TAQ.EachInterval(Interval: Integer; const Each: TEachFunction;
 
 The passed method `Each` is called each `Interval` milliseconds, until you cancel it with [`TAQ.CancelIntervals`](#TAQ.CancelIntervals).
 If you consider to perform several EachInterval's on the same objects, you should define an ID (see [`TAQ.GetUniqueID`](#TAQGetUniqueID)), so you'll be able to cancel only the specific intervaled Each.
+
+## TAQ.EachTimer
+```delphi
+function TAQ.EachTimer(Duration: Integer; const Each: TEachFunction; 
+  const LastEach: TEachFunction = nil; ID: Integer = 0): TAQ;
+```
+**Calls the passed `Each` method periodically on each in TAQ contained object as long as the timer runs, the `LastEach` method will be called once when the timer expires**
+
+From the performing `Each` function you can access the associated interval with [`AQ.CurrentInterval`](#TAQCurrentInterval) and use further runtime specific informations e.g. `AQ.CurrentInterval.Progress`.
+
+The passed `Each` method is called in high frequency, but in adapting manner. 
+
+### Example
+```delphi
+procedure TForm1.FormCreate(Sender: TObject);
+begin
+  Take(Sender)
+    .EachTimer(5000,
+      function(AQ: TAQ; O: TObject): Boolean
+      begin
+        with TForm(O) do
+          Caption := Format('Left: %d; Top: %d; Width: %d; Height: %d; Progress: %.5f',
+            [Left, Top, Width, Height, AQ.CurrentInterval.Progress]);
+        Result := True;
+      end,
+      function(AQ: TAQ; O: TObject): Boolean
+      begin
+        TForm(O).Caption := 'Tracking of the form placement finished.';
+        Result := True;
+      end);
+end;
+```
