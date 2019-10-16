@@ -23,7 +23,7 @@
     constructor Create; override;
     destructor Destroy; override;
 
-    function Each(EachFunction: TEachFunction): TAQ; override;
+    <a href="#taqeach">function Each(...): TAQ;</a>
     function EachInterval(Interval: Integer; Each: TEachFunction; ID: Integer = 0): TAQ;
     function EachTimer(Duration: Integer; Each: TEachFunction; LastEach: TEachFunction = nil;
       ID: Integer = 0): TAQ;
@@ -259,3 +259,14 @@ class function TAQ.EaseString(const StartString, EndString: String; Progress: Re
 **Interpolates between the start and end string**
 
 `EaseString` interpolates (easing) between the passed `StartString` and `EndString`. `Progress` is a value between 0 and 1. The concrete easing is defined whether by the passed [`TEaseType`](Reference-of-simple-AnyiQuack-types#teasetype) or a [`TEaseFunction`](Reference-of-simple-AnyiQuack-types#teasefunction).
+
+## TAQ.Each
+```delphi
+function TAQ.Each(const EachFunction: TEachFunction): TAQ;
+```
+**Performs the passed method/closure on each in TAQ contained object**
+
+`Each` is the core method of AnyiQuack. Although its implementation looks simple, it is very powerful.
+The passed `EachFunction` gets as first paramater the processing TAQ instance (Self) and in the second parameter the subject object. You are able to break the `Each` from inside of `EachFunction` by returning `False`. Otherwise you have to return `True` for further/full processing.
+
+If the current TAQ instance contains other TAQ instances (appended by `TAQ.AppendAQ`) and `TAQ.Recurse` is `True` (Default) `EachFunction` is also performed on them.
