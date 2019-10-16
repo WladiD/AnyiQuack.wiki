@@ -321,3 +321,25 @@ function TAQ.EachAnimation(Duration: Integer; Each: TEachFunction;
 Abstract animation means, that at this place you get all the key requirements for an animation, but TAQ itself can't do any meaningful animations here. The animation has a fixed length, which is defined by the `Duration` parameter. The animation is performed on the contained objects, they are passed one by one to the `Each` method in the second parameter. The progress of the animation is available inside the passed `Each` method through `AQ.CurrentInterval.Progress` (`AQ` stands for the first parameter in the `Each` method). With the "Easing-Methods" of TAQ, such as [`TAQ.EaseInteger`](#TAQEaseInteger), you can interpolate between a start and end value.
 
 Internally there is no big difference between `TAQ.EachAnimation` and [`TAQ.EachTimer`](#TAQEachTimer), but explicit entity so we can differ in flow logic.
+
+### Example
+```delphi
+procedure TForm1.FormClick(Sender: TObject);
+var
+  StartLeft, EndLeft: Integer;
+  SenderForm: TForm;
+begin
+  SenderForm := TForm(Sender);
+  StartLeft := SenderForm.Left;
+  EndLeft := SenderForm.Left + 250;
+
+  Take(Sender)
+    .EachAnimation(500,
+      function(AQ: TAQ; O: TObject): Boolean
+      begin
+        TForm(O).Left := TAQ.EaseInteger(StartLeft, EndLeft,
+          AQ.CurrentInterval.Progress, etBounce);
+        Result := True;
+      end);
+end;
+```
