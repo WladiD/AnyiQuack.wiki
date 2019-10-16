@@ -24,7 +24,7 @@
     destructor Destroy; override;
 
     <a href="#taqeach">function Each(...): TAQ;</a>
-    function EachInterval(Interval: Integer; Each: TEachFunction; ID: Integer = 0): TAQ;
+    <a href="#taqeachinterval">function EachInterval(...): TAQ;</a>
     function EachTimer(Duration: Integer; Each: TEachFunction; LastEach: TEachFunction = nil;
       ID: Integer = 0): TAQ;
     function EachAnimation(Duration: Integer; Each: TEachFunction; LastEach: TEachFunction = nil;
@@ -270,3 +270,12 @@ function TAQ.Each(const EachFunction: TEachFunction): TAQ;
 The passed `EachFunction` gets as first paramater the processing TAQ instance (Self) and in the second parameter the subject object. You are able to break the `Each` from inside of `EachFunction` by returning `False`. Otherwise you have to return `True` for further/full processing.
 
 If the current TAQ instance contains other TAQ instances (appended by `TAQ.AppendAQ`) and `TAQ.Recurse` is `True` (Default) `EachFunction` is also performed on them.
+
+## TAQ.EachInterval
+```delphi
+function TAQ.EachInterval(Interval: Integer; const Each: TEachFunction; ID: Integer = 0): TAQ;
+```
+**Performs the passed method/closure on each in TAQ contained object each interval repeatedly**
+
+The passed method `Each` is called each `Interval` milliseconds, until you cancel it with [`TAQ.CancelIntervals`](#TAQ.CancelIntervals).
+If you consider to perform several EachInterval's on the same objects, you should define an ID (see [`TAQ.GetUniqueID`](#TAQGetUniqueID)), so you'll be able to cancel only the specific intervaled Each.
