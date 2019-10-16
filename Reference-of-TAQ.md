@@ -273,7 +273,8 @@ If the current TAQ instance contains other TAQ instances (appended by `TAQ.Appen
 
 ## TAQ.EachInterval
 ```delphi
-function TAQ.EachInterval(Interval: Integer; const Each: TEachFunction; ID: Integer = 0): TAQ;
+function TAQ.EachInterval(Interval: Integer; const Each: TEachFunction; 
+  ID: Integer = 0): TAQ;
 ```
 **Performs the passed method/closure on each in TAQ contained object each interval repeatedly**
 
