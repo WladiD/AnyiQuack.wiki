@@ -265,7 +265,7 @@ function TAQ.Each(const EachFunction: TEachFunction): TAQ;
 **Performs the passed method/closure on each in TAQ contained object**
 
 `Each` is the core method of AnyiQuack. Although its implementation looks simple, it is very powerful.
-The passed `EachFunction` gets as first paramater the processing TAQ instance (Self) and in the second parameter the subject object. You are able to break the `Each` from inside of `EachFunction` by returning `False`. Otherwise you have to return `True` for further/full processing.
+The passed `EachFunction` gets as first parameter the processing TAQ instance (Self) and in the second parameter the subject object. You are able to break the `Each` from inside of `EachFunction` by returning `False`. Otherwise you have to return `True` for further/full processing.
 
 If the current TAQ instance contains other TAQ instances (appended by `TAQ.AppendAQ`) and `TAQ.Recurse` is `True` (Default) `EachFunction` is also performed on them.
 
@@ -279,6 +279,8 @@ function TAQ.EachInterval(Interval: Integer; const Each: TEachFunction;
 The passed method `Each` is called each `Interval` milliseconds, until you cancel it with [`TAQ.CancelIntervals`](#TAQ.CancelIntervals).
 If you consider to perform several EachInterval's on the same objects, you should define an ID (see [`TAQ.GetUniqueID`](#TAQGetUniqueID)), so you'll be able to cancel only the specific intervaled Each.
 
+A running interval can be canceled with [`TAQ.CancelIntervals`](#TAQCancelIntervals).
+
 ## TAQ.EachTimer
 ```delphi
 function TAQ.EachTimer(Duration: Integer; const Each: TEachFunction; 
@@ -290,17 +292,19 @@ From the performing `Each` function you can access the associated interval with 
 
 The passed `Each` method is called in high frequency, but in adapting manner. 
 
+A runnig timer can be canceled with [`TAQ.CancelTimers`](#TAQCancelTimers).
+
 ### Example
 ```delphi
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   Take(Sender)
-    .EachTimer(5000,
+    .EachTimer(9000,
       function(AQ: TAQ; O: TObject): Boolean
       begin
         with TForm(O) do
-          Caption := Format('Left: %d; Top: %d; Width: %d; Height: %d; Progress: %.5f',
-            [Left, Top, Width, Height, AQ.CurrentInterval.Progress]);
+          Caption := Format('Pos(X: %d; Y: %d); Progress: %.5f',
+            [Left, Top, AQ.CurrentInterval.Progress]);
         Result := True;
       end,
       function(AQ: TAQ; O: TObject): Boolean
@@ -321,6 +325,8 @@ function TAQ.EachAnimation(Duration: Integer; Each: TEachFunction;
 Abstract animation means, that at this place you get all the key requirements for an animation, but TAQ itself can't do any meaningful animations here. The animation has a fixed length, which is defined by the `Duration` parameter. The animation is performed on the contained objects, they are passed one by one to the `Each` method in the second parameter. The progress of the animation is available inside the passed `Each` method through `AQ.CurrentInterval.Progress` (`AQ` stands for the first parameter in the `Each` method). With the "Easing-Methods" of TAQ, such as [`TAQ.EaseInteger`](#TAQEaseInteger), you can interpolate between a start and end value.
 
 Internally there is no big difference between `TAQ.EachAnimation` and [`TAQ.EachTimer`](#TAQEachTimer), but explicit entity so we can differ in flow logic.
+
+A runnig animation can be canceled with [`TAQ.CancelAnimations`](#TAQCancelAnimations) or finished with [`TAQ.FinishAnimations`](#TAQFinishAnimations).
 
 ### Example
 ```delphi
@@ -350,6 +356,8 @@ function TAQ.EachDelay(Delay: Integer; const Each: TEachFunction;
   ID: Integer = 0): TAQ;
 ```
 **Calls the passed `Each` method after the `Delay` on each in TAQ contained object**
+
+A running delay can be canceled with [`TAQ.CancelDelays`](#TAQCancelDelays).
 
 ### Example
 For this example place a `TButton` with the name _SearchButton_ and a `TEdit` with the name _SearchEdit_. Bind the following event handler to `SearchButton.OnClick` and `SearchEdit.OnChange`.
