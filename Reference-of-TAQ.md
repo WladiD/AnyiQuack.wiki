@@ -27,7 +27,7 @@
     <a href="#taqeachinterval">function EachInterval(...): TAQ;</a>
     <a href="#taqeachtimer">function EachTimer(...): TAQ;</a>
     <a href="#taqeachanimation">function EachAnimation(...): TAQ;</a>
-    function EachDelay(Delay: Integer; Each: TEachFunction; ID: Integer = 0): TAQ;
+    <a href="#taqeachdelay">function EachDelay(...): TAQ;</a>
     function EachRepeat(Times: Integer; EachFunction: TEachFunction): TAQ;
 
     function NewChain: TAQ;
@@ -343,3 +343,32 @@ begin
       end);
 end;
 ```
+
+## TAQ.EachDelay
+```delphi
+function TAQ.EachDelay(Delay: Integer; const Each: TEachFunction; 
+  ID: Integer = 0): TAQ;
+```
+**Calls the passed `Each` method after the `Delay` on each in TAQ contained object**
+
+### Example
+For this example place a `TButton` with the name _SearchButton_ and a `TEdit` with the name _SearchEdit_. Bind the following event handler to `SearchButton.OnClick` and `SearchEdit.OnChange`.
+```delphi
+procedure TForm1.SearchButtonClick(Sender: TObject);
+begin
+  Caption := 'The search is performed at ' + DateTimeToStr(Now);
+end;
+
+procedure TForm1.SearchEditChange(Sender: TObject);
+begin
+  Take(Sender)
+    .CancelDelays
+    .EachDelay(500,
+      function(AQ: TAQ; O: TObject): Boolean
+      begin
+        SearchButton.Click;
+        Result := True;
+      end);
+end;
+```
+Note that the "search" is just triggered, after you do not type for the defined delay (500ms).
