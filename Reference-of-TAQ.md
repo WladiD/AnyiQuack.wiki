@@ -28,10 +28,10 @@
     <a href="#taqeachtimer">function EachTimer(...): TAQ;</a>
     <a href="#taqeachanimation">function EachAnimation(...): TAQ;</a>
     <a href="#taqeachdelay">function EachDelay(...): TAQ;</a>
-    function EachRepeat(Times: Integer; EachFunction: TEachFunction): TAQ;
+    <a href="#taqeachrepeat">function EachRepeat(...): TAQ;</a>
 
-    function NewChain: TAQ;
-    function EndChain: TAQ;
+    <a href="#taqnewchain">function NewChain: TAQ;</a>
+    <a href="#taqendchain">function EndChain: TAQ;</a>
 
     function Die: TAQ;
 
@@ -380,3 +380,25 @@ begin
 end;
 ```
 Note that the "search" is just triggered, after you do not type for the defined delay (500ms).
+
+## TAQ.EachRepeat
+```delphi
+function TAQ.EachRepeat(Times: Integer; const Each: TEachFunction): TAQ;
+```
+**Calls the passed `Each` method on each in TAQ contained object x times**
+
+## TAQ.NewChain
+```delphi
+function TAQ.NewChain: TAQ;
+```
+**Creates a new chain and returns it**
+
+A chain is like a stack, with `NewChain` you put a new TAQ instance on it, with `EndChain` you return to the previous TAQ instance.
+
+## TAQ.EndChain
+```delphi
+function TAQ.EndChain: TAQ;
+```
+**Closes the current chain and return to the previous**
+
+See [`TAQ.NewChain`](#TAQNewChain)
